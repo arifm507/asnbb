@@ -110,6 +110,7 @@
 .ip-class-grid {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
 }
+.ip-class-grid.ip-class-grid-2 { grid-template-columns: repeat(2, 1fr); }
 .ip-class-card {
   position: relative; cursor: pointer;
   border: 2px solid var(--ip-border);

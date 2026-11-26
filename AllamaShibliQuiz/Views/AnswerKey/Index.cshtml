@@ -1,52 +1,139 @@
 ﻿@model AllamaShibliQuiz.Models.RequestModels.AnswerKeyRequestModel
 @{
-    ViewData["Title"] = "ASNBB Answer Key 2026";
-    ViewData["MetaDescription"] = "Download the official answer key for the Allama Shibli Nomani Brainiac Battle by booklet code.";
+    ViewData["Title"] = "ASNBB Answer Key 2026 | Season 3";
+    ViewData["MetaDescription"] = "Download the official answer key for the Allama Shibli Nomani Brainiac Battle Season 3 by exam day, class and question paper series.";
+    var notFound = ViewBag.NotFound == true;
 }
 
-<!-- Answer Key Section -->
-<section id="answer-key" class="section inside">
+@section Styles {
+    <link rel="stylesheet" href="~/css/inner-pages.css" asp-append-version="true" />
+}
+
+<section class="ip-section">
     <div class="container">
-        <form method="post">
-            <div class="row">
-                <div class="col-md-6 offset-md-3">
-                    <div class="card card-main mt-2">
-                        <div class="card-header">
-                            <h4>Download Answer Key of ASNBB-2026 Exam</h4>
-                        </div>
-                        <div class="card-body pb-5">
-                            <div class="row gy-4">
-                                <div class="col-md-12">
-                                    <label for="class" class="pb-2">Booklet Code<i class="text-danger">*</i></label>
-                                    <select class="form-select" id="year" asp-for="BookletCode" required>
-                                        <option value="1624">1624</option>
-                                        <option value="1724">1724</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-12">
-                                    <label for="class" class="pb-2">Class<i class="text-danger">*</i></label>
-                                    <select class="form-select" id="class" asp-for="Class" required>
-                                        <option value="0" selected>Select Class</option>
-                                        <option value="6">Class 6</option>
-                                        <option value="7">Class 7</option>
-                                        <option value="8">Class 8</option>
-                                        <option value="9">Class 9</option>
-                                        <option value="10">Class 10</option>
-                                        <option value="11bio">Class 11-Bio</option>
-                                        <option value="11math">Class 11-Math</option>
-                                        <option value="12bio">Class 12-Bio</option>
-                                        <option value="12math">Class 12-Math</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-12">
-                                    <button type="submit" class="btn btn-primary">Download</button>
-                                    <a asp-controller="Home" asp-action="index" class="btn btn-secondary">Cancel</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+
+        <!-- Compact title -->
+        <div class="ip-page-title">
+            <nav class="ip-breadcrumb">
+                <a asp-controller="Home" asp-action="Index">Home</a>
+                <i class="bi bi-chevron-right"></i>
+                <span>Answer Key</span>
+            </nav>
+            <div class="ip-page-title-row">
+                <div class="ip-page-title-icon"><i class="bi bi-patch-check-fill"></i></div>
+                <div>
+                    <h1>Download Answer Key</h1>
+                    <p>Season 3 &nbsp;·&nbsp; 2026 Official Answer Key</p>
                 </div>
             </div>
-        </form>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="ip-card">
+
+                    <div class="ip-card-header">
+                        <div class="ip-card-icon"><i class="bi bi-file-earmark-pdf-fill"></i></div>
+                        <div>
+                            <h3>Select Your Paper</h3>
+                            <p>Choose exam day, class and series printed on your question paper</p>
+                        </div>
+                    </div>
+
+                    @if (notFound)
+                    {
+                        <div class="ip-alert ip-alert-error">
+                            <i class="bi bi-exclamation-circle-fill"></i>
+                            Answer key for the selected paper could not be found. Please check your selection and try again.
+                        </div>
+                    }
+
+                    <form method="post" class="ip-form" style="padding-top: 20px;">
+                        @Html.AntiForgeryToken()
+
+                        <!-- Exam Day / Paper Code -->
+                        <div class="ip-form-group">
+                            <label class="ip-label">Exam Day <span class="ip-required">*</span></label>
+                            <div class="ip-class-grid ip-class-grid-2">
+                                <label class="ip-class-card @(Model?.PaperCode == 2126 ? "selected" : "")">
+                                    <input type="radio" name="PaperCode" value="2126"
+                                           @(Model?.PaperCode == 2126 ? "checked" : "") required />
+                                    <span class="ip-class-num">21</span>
+                                    <span class="ip-class-lbl">Nov 2026 · Code 2126</span>
+                                </label>
+                                <label class="ip-class-card @(Model?.PaperCode == 2226 ? "selected" : "")">
+                                    <input type="radio" name="PaperCode" value="2226"
+                                           @(Model?.PaperCode == 2226 ? "checked" : "") required />
+                                    <span class="ip-class-num">22</span>
+                                    <span class="ip-class-lbl">Nov 2026 · Code 2226</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Class -->
+                        <div class="ip-form-group">
+                            <label class="ip-label">Select Class <span class="ip-required">*</span></label>
+                            <div class="ip-class-grid">
+                                @foreach (var c in new[] { 6, 7, 8, 9, 10, 11, 12 })
+                                {
+                                    <label class="ip-class-card @(Model?.Class == c ? "selected" : "")">
+                                        <input type="radio" name="Class" value="@c"
+                                               @(Model?.Class == c ? "checked" : "") required />
+                                        <span class="ip-class-num">@c</span>
+                                        <span class="ip-class-lbl">Class</span>
+                                    </label>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Series -->
+                        <div class="ip-form-group">
+                            <label class="ip-label">Question Paper Series <span class="ip-required">*</span></label>
+                            <div class="ip-class-grid">
+                                @foreach (var s in new[] { "A", "B", "C", "D" })
+                                {
+                                    <label class="ip-class-card @(Model?.Series == s ? "selected" : "")">
+                                        <input type="radio" name="Series" value="@s"
+                                               @(Model?.Series == s ? "checked" : "") required />
+                                        <span class="ip-class-num">@s</span>
+                                        <span class="ip-class-lbl">Series</span>
+                                    </label>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="ip-form-actions">
+                            <button type="submit" class="ip-btn-primary">
+                                <i class="bi bi-download"></i> Download Answer Key
+                            </button>
+                            <a asp-controller="Home" asp-action="Index" class="ip-btn-ghost">
+                                <i class="bi bi-arrow-left"></i> Back to Home
+                            </a>
+                        </div>
+                    </form>
+
+                    <div class="ip-card-note">
+                        <i class="bi bi-info-circle-fill"></i>
+                        The paper code and series are printed on your question paper. Answer keys are PDF files.
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
     </div>
 </section>
+
+@section Scripts {
+<script>
+    // Highlight selected card within its own group (fallback for browsers without :has support)
+    document.querySelectorAll('.ip-class-card input[type="radio"]').forEach(function (input) {
+        input.addEventListener('change', function () {
+            document.querySelectorAll('input[name="' + input.name + '"]').forEach(function (i) {
+                i.closest('.ip-class-card').classList.toggle('selected', i.checked);
+            });
+        });
+    });
+</script>
+}

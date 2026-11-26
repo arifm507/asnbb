@@ -53,8 +53,8 @@
                         <i class="bi bi-pencil-square"></i> Register Now
                     </a>
                     *@
-                    <a asp-controller="AdmitCard" asp-action="Index" class="h2-btn-primary">
-                        <i class="bi bi-card-text"></i> Download Admit Card
+                    <a asp-controller="AnswerKey" asp-action="Index" class="h2-btn-primary">
+                        <i class="bi bi-patch-check-fill"></i> Download Answer Key
                     </a>
                     <a href="https://www.youtube.com/watch?v=e07NdiP2vCg" class="h2-btn-outline glightbox">
                         <i class="bi bi-play-circle-fill"></i> Watch Video
@@ -124,13 +124,13 @@
                 </div>
             </a>
             *@
-            <a asp-controller="AdmitCard" asp-action="Index" class="h2-action-item">
+            <a asp-controller="AnswerKey" asp-action="Index" class="h2-action-item">
                 <div class="h2-action-icon" style="background:rgba(0,180,200,.15);color:var(--h2-teal)">
-                    <i class="bi bi-card-text"></i>
+                    <i class="bi bi-patch-check-fill"></i>
                 </div>
                 <div>
                     <div class="h2-action-label">Download</div>
-                    <div class="h2-action-title">Admit Card</div>
+                    <div class="h2-action-title">Answer Key</div>
                 </div>
             </a>
             <a asp-controller="Result" asp-action="Index" class="h2-action-item">
@@ -544,7 +544,7 @@
                 <div class="h2-faq"><div class="h2-faq-q">Which class students can participate? <i class="bi bi-chevron-right"></i></div><div class="h2-faq-a">Students from Class 6th to 12th can participate in the quiz competition.</div></div>
                 <div class="h2-faq"><div class="h2-faq-q">What will be the medium of the paper? <i class="bi bi-chevron-right"></i></div><div class="h2-faq-a">The exam will be based on English medium following the CBSE pattern.</div></div>
                 <div class="h2-faq"><div class="h2-faq-q">Will it be online or offline? <i class="bi bi-chevron-right"></i></div><div class="h2-faq-a">It is a Pen-Paper (OMR) based offline examination held at 4–5 exam centres in Azamgarh, UP.</div></div>
-                <div class="h2-faq"><div class="h2-faq-q">How do I register and participate? <i class="bi bi-chevron-right"></i></div><div class="h2-faq-a">Registration for Season 3 is now closed. Students who already registered can verify their status and download their admit card from this website.</div></div>
+                <div class="h2-faq"><div class="h2-faq-q">How do I register and participate? <i class="bi bi-chevron-right"></i></div><div class="h2-faq-a">Registration for Season 3 is now closed. The exam has been held on 21–22 Nov 2026 and the official answer key can be downloaded from this website.</div></div>
             </div>
         </div>
     </div>
@@ -578,12 +578,43 @@
     <span class="h2-sticky-cta-note">Closes 10 Nov 2026</span>
 </a>
 *@
-<a asp-controller="AdmitCard" asp-action="Index" class="h2-sticky-cta">
-    <span class="h2-sticky-cta-text"><i class="bi bi-card-text"></i> Download Admit Card</span>
-    <span class="h2-sticky-cta-note">Approved students</span>
+<a asp-controller="AnswerKey" asp-action="Index" class="h2-sticky-cta">
+    <span class="h2-sticky-cta-text"><i class="bi bi-patch-check-fill"></i> Download Answer Key</span>
+    <span class="h2-sticky-cta-note">Season 3 · Class 6–12</span>
 </a>
 
+<!-- ═══════════════════════════════════════════════════
+     NOTIFICATION POPUP (Answer key challenge notice)
+══════════════════════════════════════════════════════ -->
+<div class="modal fade" id="noticeModal" tabindex="-1" aria-labelledby="noticeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="noticeModalLabel"><i class="bi bi-megaphone-fill me-2"></i>Answer Key &amp; Objection Notice</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <iframe src="~/assets/answer_key_challenge_notification.pdf#toolbar=0&navpanes=0"
+                        title="Answer Key Challenge Notification"
+                        style="width:100%;height:70vh;border:0;display:block"></iframe>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <a href="~/assets/answer_key_challenge_notification.pdf" target="_blank" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-box-arrow-up-right"></i> Open / Download PDF
+                </a>
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @section Scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var el = document.getElementById('noticeModal');
+        if (el && window.bootstrap) { new bootstrap.Modal(el).show(); }
+    });
+</script>
 @{
     var seoBase = $"{Context.Request.Scheme}://{Context.Request.Host}";
 }
@@ -628,7 +659,7 @@
     { "@@type": "Question", "name": "Which class students can participate?", "acceptedAnswer": { "@@type": "Answer", "text": "Students from Class 6th to 12th can participate in the quiz competition." } },
     { "@@type": "Question", "name": "What will be the medium of the paper?", "acceptedAnswer": { "@@type": "Answer", "text": "The exam will be based on English medium following the CBSE pattern." } },
     { "@@type": "Question", "name": "Will it be online or offline?", "acceptedAnswer": { "@@type": "Answer", "text": "It is a Pen-Paper (OMR) based offline examination held at 4-5 exam centres in Azamgarh, UP." } },
-    { "@@type": "Question", "name": "How do I register and participate?", "acceptedAnswer": { "@@type": "Answer", "text": "Registration for Season 3 is now closed. Students who already registered can verify their status and download their admit card from this website." } }
+    { "@@type": "Question", "name": "How do I register and participate?", "acceptedAnswer": { "@@type": "Answer", "text": "Registration for Season 3 is now closed. The exam has been held on 21–22 Nov 2026 and the official answer key can be downloaded from this website." } }
   ]
 }
 </script>
