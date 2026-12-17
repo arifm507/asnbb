@@ -1,18 +1,19 @@
 @model AllamaShibliQuiz.Models.ViewModels.ResultViewModel
 @{
-    ViewData["Title"] = "ASNBB Results 2024 | Season 2";
-    ViewData["MetaDescription"] = "Download official Season 2 results for the Allama Shibli Nomani Brainiac Battle, held in November 2024.";
+    ViewData["Title"] = "ASNBB Results 2026 | Season 3";
+    ViewData["MetaDescription"] = "Download official Season 3 results for the Allama Shibli Nomani Brainiac Battle 2026 by exam centre.";
+    var notFound = ViewBag.NotFound == true;
+    var year = Model?.Year == 2024 ? 2024 : 2026;
+    var centres = ViewBag.Centres as IEnumerable<(int Id, string Name)> ?? Array.Empty<(int Id, string Name)>();
 }
 
 @section Styles {
     <link rel="stylesheet" href="~/css/inner-pages.css" asp-append-version="true" />
 }
 
-<!-- ── Page ── -->
 <section class="ip-section">
     <div class="container">
 
-        <!-- Compact title above card -->
         <div class="ip-page-title">
             <nav class="ip-breadcrumb">
                 <a asp-controller="Home" asp-action="Index">Home</a>
@@ -23,52 +24,83 @@
                 <div class="ip-page-title-icon"><i class="bi bi-trophy-fill"></i></div>
                 <div>
                     <h1>ASNBB Results</h1>
-                    <p>Season 2 &nbsp;·&nbsp; 2024 Official Results</p>
+                    <p>Season 3 &nbsp;·&nbsp; 2026 Official Results Declared</p>
                 </div>
             </div>
         </div>
 
         <div class="row justify-content-center">
-            <div class="col-lg-6 col-md-8">
+            <div class="col-lg-7 col-md-9">
                 <div class="ip-card">
 
                     <div class="ip-card-header">
                         <div class="ip-card-icon"><i class="bi bi-file-earmark-pdf-fill"></i></div>
                         <div>
                             <h3>Download Result PDF</h3>
-                            <p>Select your class to download the official result</p>
+                            <p>Select your exam centre to download the official 2026 result</p>
                         </div>
                     </div>
 
-                    @if (Model != null && Model.Class > 0)
+                    @if (notFound)
                     {
                         <div class="ip-alert ip-alert-error">
                             <i class="bi bi-exclamation-circle-fill"></i>
-                            Result for Class @Model.Class could not be found. Please try again.
+                            @if (year == 2024)
+                            {
+                                <span>Result for Class @Model!.Class could not be found. Please try again.</span>
+                            }
+                            else
+                            {
+                                <span>Result for the selected exam centre could not be found. Please try again.</span>
+                            }
                         </div>
                     }
 
-                    <form method="post" class="ip-form">
+                    <form method="post" class="ip-form" id="resultForm" style="padding-top: 20px;">
                         @Html.AntiForgeryToken()
 
-                        <!-- Exam Year -->
                         <div class="ip-form-group">
-                            <label class="ip-label">Exam Year</label>
-                            <div class="ip-year-badge">
-                                <i class="bi bi-calendar3"></i> 2024 — Season 2
-                                <input type="hidden" name="Year" value="2024" />
+                            <label class="ip-label">Exam Year <span class="ip-required">*</span></label>
+                            <div class="ip-class-grid ip-class-grid-2">
+                                <label class="ip-class-card @(year == 2026 ? "selected" : "")">
+                                    <input type="radio" name="Year" value="2026" @(year == 2026 ? "checked" : "") required />
+                                    <span class="ip-class-num">2026</span>
+                                    <span class="ip-class-lbl">Season 3 · Declared</span>
+                                </label>
+                                <label class="ip-class-card @(year == 2024 ? "selected" : "")">
+                                    <input type="radio" name="Year" value="2024" @(year == 2024 ? "checked" : "") />
+                                    <span class="ip-class-num">2024</span>
+                                    <span class="ip-class-lbl">Season 2</span>
+                                </label>
                             </div>
                         </div>
 
-                        <!-- Class Selection Grid -->
-                        <div class="ip-form-group">
+                        <div class="ip-form-group" id="centreGroup">
+                            <label class="ip-label" for="ExamCentreId">Exam Centre <span class="ip-required">*</span></label>
+                            <select class="ip-select" id="ExamCentreId" name="ExamCentreId" required>
+                                <option value="">Select your exam centre</option>
+                                @foreach (var centre in centres)
+                                {
+                                    if (Model?.ExamCentreId == centre.Id)
+                                    {
+                                        <option value="@centre.Id" selected>@centre.Name</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@centre.Id">@centre.Name</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="ip-form-group" id="classGroup" hidden>
                             <label class="ip-label">Select Class <span class="ip-required">*</span></label>
                             <div class="ip-class-grid">
                                 @foreach (var c in new[] { 6, 7, 8, 9, 10, 11, 12 })
                                 {
-                                    <label class="ip-class-card @(Model?.Class == c ? "selected" : "")">
+                                    <label class="ip-class-card @(year == 2024 && Model?.Class == c ? "selected" : "")">
                                         <input type="radio" name="Class" value="@c"
-                                               @(Model?.Class == c ? "checked" : "") required />
+                                               @(year == 2024 && Model?.Class == c ? "checked" : "") />
                                         <span class="ip-class-num">@c</span>
                                         <span class="ip-class-lbl">Class</span>
                                     </label>
@@ -76,7 +108,6 @@
                             </div>
                         </div>
 
-                        <!-- Actions -->
                         <div class="ip-form-actions">
                             <button type="submit" class="ip-btn-primary">
                                 <i class="bi bi-download"></i> Download Result
@@ -89,7 +120,7 @@
 
                     <div class="ip-card-note">
                         <i class="bi bi-info-circle-fill"></i>
-                        Results are provided as PDF files. A PDF viewer is required to open them.
+                        Season 3 (2026) results are listed by exam centre. Season 2 (2024) results are listed by class. Files open as PDF.
                     </div>
 
                 </div>
@@ -100,14 +131,43 @@
 
 @section Scripts {
 <script>
-    // Highlight selected card on click (fallback for browsers without :has support)
-    document.querySelectorAll('.ip-class-card').forEach(function (card) {
-        card.addEventListener('click', function () {
-            document.querySelectorAll('.ip-class-card').forEach(function (c) {
-                c.classList.remove('selected');
+    (function () {
+        var yearInputs = document.querySelectorAll('input[name="Year"]');
+        var centreGroup = document.getElementById('centreGroup');
+        var classGroup = document.getElementById('classGroup');
+        var centreSelect = document.getElementById('ExamCentreId');
+        var classInputs = document.querySelectorAll('input[name="Class"]');
+
+        function syncYear() {
+            var selected = document.querySelector('input[name="Year"]:checked');
+            var is2026 = !selected || selected.value === '2026';
+            centreGroup.hidden = !is2026;
+            classGroup.hidden = is2026;
+            centreSelect.required = is2026;
+            classInputs.forEach(function (input) {
+                input.required = !is2026;
             });
-            card.classList.add('selected');
+            document.querySelectorAll('input[name="Year"]').forEach(function (input) {
+                input.closest('.ip-class-card').classList.toggle('selected', input.checked);
+            });
+        }
+
+        yearInputs.forEach(function (input) {
+            input.addEventListener('change', syncYear);
         });
-    });
+        document.querySelectorAll('.ip-class-card').forEach(function (card) {
+            card.addEventListener('click', function () {
+                var radio = card.querySelector('input[type="radio"]');
+                if (!radio) return;
+                if (radio.name === 'Class') {
+                    document.querySelectorAll('#classGroup .ip-class-card').forEach(function (c) {
+                        c.classList.remove('selected');
+                    });
+                    card.classList.add('selected');
+                }
+            });
+        });
+        syncYear();
+    })();
 </script>
 }

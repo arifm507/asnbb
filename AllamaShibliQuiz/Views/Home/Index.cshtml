@@ -1,6 +1,6 @@
 @{
     ViewData["Title"] = "Allama Shibli Nomani Brainiac Battle 2026 | Quiz for Class 6–12, Azamgarh";
-    ViewData["MetaDescription"] = "ASNBB Season 3, the offline OMR quiz in Azamgarh for Class 6th–12th. Registration for 2026 is closed. Exam on 21–22 Nov 2026.";
+    ViewData["MetaDescription"] = "ASNBB Season 3 results for 2026 are declared. Download the official result for your exam centre. Offline OMR quiz in Azamgarh for Class 6th–12th.";
 
     // TODO: Replace these sample testimonials with real participant / parent / teacher
     // quotes before the next deploy. They are illustrative placeholders only.
@@ -26,16 +26,16 @@
             <!-- Left: Content -->
             <div class="col-lg-6 h2-hero-content">
                 <div class="h2-hero-badge">
-                    <span class="h2-dot"></span> Season 3 &nbsp;·&nbsp; Registration Closed
+                    <span class="h2-dot"></span> Season 3 &nbsp;·&nbsp; Results Declared
                 </div>
                 <h1 class="h2-hero-title">
                     Allama Shibli Nomani<br>
                     <span>Brainiac Battle</span>
                 </h1>
-                <p class="h2-hero-season">ASNBB — Season 3 &nbsp;·&nbsp; Registration closed</p>
+                <p class="h2-hero-season">ASNBB — Season 3 &nbsp;·&nbsp; Results declared</p>
                 <p class="h2-hero-desc">
                     A premier quiz competition celebrating the legacy of one of India's greatest scholars.
-                    Season 3 registration is now closed. Exam on 21–22 Nov 2026.
+                    Season 3 results for 2026 are now declared. Download the official result for your exam centre.
                 </p>
                 <p class="h2-hero-org">
                     Organized by
@@ -45,7 +45,7 @@
                     <strong style="color:var(--h2-teal);font-weight:700">Moral Public School, Chittepur, Saraimeer</strong>
                 </p>
                 <div class="h2-countdown" id="regCountdown" data-deadline="2026-11-10T23:59:59">
-                    <div class="h2-countdown-label"><i class="bi bi-lock-fill"></i> Registration for Season 3 is now closed</div>
+                    <div class="h2-countdown-label"><i class="bi bi-trophy-fill"></i> Season 3 (2026) results are declared</div>
                 </div>
                 <div class="h2-hero-cta">
                     @* Registration closed for this year
@@ -53,8 +53,8 @@
                         <i class="bi bi-pencil-square"></i> Register Now
                     </a>
                     *@
-                    <a asp-controller="AnswerKey" asp-action="Index" class="h2-btn-primary">
-                        <i class="bi bi-patch-check-fill"></i> Download Answer Key
+                    <a asp-controller="Result" asp-action="Index" class="h2-btn-primary">
+                        <i class="bi bi-trophy-fill"></i> View Results
                     </a>
                     <a href="https://www.youtube.com/watch?v=e07NdiP2vCg" class="h2-btn-outline glightbox">
                         <i class="bi bi-play-circle-fill"></i> Watch Video
@@ -138,8 +138,8 @@
                     <i class="bi bi-trophy"></i>
                 </div>
                 <div>
-                    <div class="h2-action-label">Season 2</div>
-                    <div class="h2-action-title">View Results</div>
+                    <div class="h2-action-label">Season 3 · Declared</div>
+                    <div class="h2-action-title">View 2026 Results</div>
                 </div>
             </a>
             <a asp-controller="Syllabus" asp-action="Index" class="h2-action-item">
@@ -540,11 +540,12 @@
         </div>
         <div class="row justify-content-center">
             <div class="col-lg-8">
-                <div class="h2-faq open"><div class="h2-faq-q">When will the quiz examination happen? <i class="bi bi-chevron-right"></i></div><div class="h2-faq-a">Season 2 was successfully held in November 2024. <strong>Season 3 exam will be held on 21 &amp; 22 November 2026.</strong> Registration for Season 3 closed on 10 Nov 2026.</div></div>
+                <div class="h2-faq open"><div class="h2-faq-q">Are the 2026 results declared? <i class="bi bi-chevron-right"></i></div><div class="h2-faq-a"><strong>Yes. Season 3 (2026) results are declared.</strong> Download the official PDF for your exam centre from the Results page. Season 2 (2024) results remain available by class.</div></div>
+                <div class="h2-faq"><div class="h2-faq-q">When was the quiz examination held? <i class="bi bi-chevron-right"></i></div><div class="h2-faq-a">Season 2 was held in November 2024. <strong>Season 3 was held on 21 &amp; 22 November 2026</strong> and the results are now declared.</div></div>
                 <div class="h2-faq"><div class="h2-faq-q">Which class students can participate? <i class="bi bi-chevron-right"></i></div><div class="h2-faq-a">Students from Class 6th to 12th can participate in the quiz competition.</div></div>
                 <div class="h2-faq"><div class="h2-faq-q">What will be the medium of the paper? <i class="bi bi-chevron-right"></i></div><div class="h2-faq-a">The exam will be based on English medium following the CBSE pattern.</div></div>
                 <div class="h2-faq"><div class="h2-faq-q">Will it be online or offline? <i class="bi bi-chevron-right"></i></div><div class="h2-faq-a">It is a Pen-Paper (OMR) based offline examination held at 4–5 exam centres in Azamgarh, UP.</div></div>
-                <div class="h2-faq"><div class="h2-faq-q">How do I register and participate? <i class="bi bi-chevron-right"></i></div><div class="h2-faq-a">Registration for Season 3 is now closed. The exam has been held on 21–22 Nov 2026 and the official answer key can be downloaded from this website.</div></div>
+                <div class="h2-faq"><div class="h2-faq-q">How do I register and participate? <i class="bi bi-chevron-right"></i></div><div class="h2-faq-a">Registration for Season 3 is closed. The exam was held on 21–22 Nov 2026, and the official 2026 results are now declared. Download your exam centre result from this website.</div></div>
             </div>
         </div>
     </div>
@@ -578,31 +579,30 @@
     <span class="h2-sticky-cta-note">Closes 10 Nov 2026</span>
 </a>
 *@
-<a asp-controller="AnswerKey" asp-action="Index" class="h2-sticky-cta">
-    <span class="h2-sticky-cta-text"><i class="bi bi-patch-check-fill"></i> Download Answer Key</span>
-    <span class="h2-sticky-cta-note">Season 3 · Class 6–12</span>
+<a asp-controller="Result" asp-action="Index" class="h2-sticky-cta">
+    <span class="h2-sticky-cta-text"><i class="bi bi-trophy-fill"></i> View 2026 Results</span>
+    <span class="h2-sticky-cta-note">Season 3 · Results declared</span>
 </a>
 
 <!-- ═══════════════════════════════════════════════════
-     NOTIFICATION POPUP (Answer key challenge notice)
+     NOTIFICATION POPUP (2026 results declared)
 ══════════════════════════════════════════════════════ -->
 <div class="modal fade" id="noticeModal" tabindex="-1" aria-labelledby="noticeModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="noticeModalLabel"><i class="bi bi-megaphone-fill me-2"></i>Answer Key &amp; Objection Notice</h5>
+                <h5 class="modal-title" id="noticeModalLabel"><i class="bi bi-trophy-fill me-2"></i>Season 3 Results Declared</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body p-0">
-                <iframe src="~/assets/answer_key_challenge_notification.pdf#toolbar=0&navpanes=0"
-                        title="Answer Key Challenge Notification"
-                        style="width:100%;height:70vh;border:0;display:block"></iframe>
+            <div class="modal-body">
+                <p class="mb-2">Official results for <strong>ASNBB Season 3 (2026)</strong> are now declared.</p>
+                <p class="mb-0">Download the result PDF for your exam centre. Anyone can download it — no login is required.</p>
             </div>
             <div class="modal-footer justify-content-between">
-                <a href="~/assets/answer_key_challenge_notification.pdf" target="_blank" class="btn btn-outline-secondary btn-sm">
-                    <i class="bi bi-box-arrow-up-right"></i> Open / Download PDF
-                </a>
                 <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                <a asp-controller="Result" asp-action="Index" class="btn btn-success btn-sm">
+                    <i class="bi bi-download"></i> Download Result
+                </a>
             </div>
         </div>
     </div>
@@ -623,7 +623,7 @@
   "@@context": "https://schema.org",
   "@@type": "Event",
   "name": "Allama Shibli Nomani Brainiac Battle Season 3",
-  "description": "Offline OMR quiz for Class 6th–12th students in Azamgarh, Uttar Pradesh. Registration for 2026 is closed.",
+  "description": "Offline OMR quiz for Class 6th–12th students in Azamgarh, Uttar Pradesh. Season 3 (2026) results are declared.",
   "startDate": "2026-11-21",
   "endDate": "2026-11-22",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -655,11 +655,12 @@
   "@@context": "https://schema.org",
   "@@type": "FAQPage",
   "mainEntity": [
-    { "@@type": "Question", "name": "When will the quiz examination happen?", "acceptedAnswer": { "@@type": "Answer", "text": "Season 2 was successfully held in November 2024. Season 3 exam will be held on 21 & 22 November 2026. Registration for Season 3 closed on 10 Nov 2026." } },
+    { "@@type": "Question", "name": "Are the 2026 results declared?", "acceptedAnswer": { "@@type": "Answer", "text": "Yes. Season 3 (2026) results are declared. Download the official PDF for your exam centre from the Results page. Season 2 (2024) results remain available by class." } },
+    { "@@type": "Question", "name": "When was the quiz examination held?", "acceptedAnswer": { "@@type": "Answer", "text": "Season 2 was held in November 2024. Season 3 was held on 21 and 22 November 2026 and the results are now declared." } },
     { "@@type": "Question", "name": "Which class students can participate?", "acceptedAnswer": { "@@type": "Answer", "text": "Students from Class 6th to 12th can participate in the quiz competition." } },
     { "@@type": "Question", "name": "What will be the medium of the paper?", "acceptedAnswer": { "@@type": "Answer", "text": "The exam will be based on English medium following the CBSE pattern." } },
     { "@@type": "Question", "name": "Will it be online or offline?", "acceptedAnswer": { "@@type": "Answer", "text": "It is a Pen-Paper (OMR) based offline examination held at 4-5 exam centres in Azamgarh, UP." } },
-    { "@@type": "Question", "name": "How do I register and participate?", "acceptedAnswer": { "@@type": "Answer", "text": "Registration for Season 3 is now closed. The exam has been held on 21–22 Nov 2026 and the official answer key can be downloaded from this website." } }
+    { "@@type": "Question", "name": "How do I register and participate?", "acceptedAnswer": { "@@type": "Answer", "text": "Registration for Season 3 is closed. The exam was held on 21–22 Nov 2026, and the official 2026 results are now declared. Download your exam centre result from this website." } }
   ]
 }
 </script>
@@ -679,7 +680,7 @@
         function tick() {
             var diff = deadline - Date.now();
             if (diff <= 0) {
-                el.innerHTML = '<div class="h2-countdown-label"><i class="bi bi-lock-fill"></i> Registration for Season 3 is now closed</div>';
+                el.innerHTML = '<div class="h2-countdown-label"><i class="bi bi-trophy-fill"></i> Season 3 (2026) results are declared</div>';
                 clearInterval(timer);
                 return;
             }
